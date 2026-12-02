@@ -61,6 +61,9 @@ def _read_single_csv(filename: str, col_names: list[str]) -> pd.DataFrame | None
             else:
                 df[col] = pd.to_numeric(df[col], errors="coerce").astype(np.float32)
 
+        if "CENTER LINE SPEED" in df.columns:
+            df = df[df["CENTER LINE SPEED"] >= 3000]
+
         if TARGET in df.columns:
             df = df.dropna(subset=[TARGET])
         return df if not df.empty else None
@@ -124,7 +127,10 @@ def load_month_data(
     """Load all CSV files belonging to a single month's YYYYMMDD folders."""
     month_files: list[str] = []
     for d in date_dirs:
-        month_files.extend(sorted(glob.glob(os.path.join(d, "*.csv"))))
+        for f in sorted(glob.glob(os.path.join(d, "*.csv"))):
+            if os.path.basename(f).lower().startswith("l1 info"):
+                continue
+            month_files.append(f)
 
     if not month_files:
         return pd.DataFrame(), 0
