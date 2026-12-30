@@ -12,7 +12,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_DATA_PATH = r"C:\Users\User\Desktop\01 python test\01 1CGL\data"
+DEFAULT_DATA_PATH = r"C:\Users\User\Desktop\01 python test\01 1CGL\02 model training\data"
 DEFAULT_TITLE_PATH = os.path.join(BASE_DIR, "title.txt")
 DEFAULT_OUTPUT_DIR = os.path.join(BASE_DIR, "outputs_02")
 
