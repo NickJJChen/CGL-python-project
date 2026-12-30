@@ -9,3 +9,6 @@
 01_01_Colab.ipynb	Google Colab GPU 執行包裝檔（對應 01_01.py）：自動掛載 Google Drive 讀取 1CGL 雲端資料、從 GitHub 拉取最新程式碼，內建 Colab 本地 SSD 快取加速（預先略過 L1 info 檔案）與 --device cuda 執行 01_01.py 離散型／規格特徵分析與結果預覽。
 02.py	針對目標 SPM BENDER FORCE 進行分群模型訓練與評估（同樣套用剔除 L1 info 開頭檔案與過濾 CENTER LINE SPEED < 3000 之資料前處理；包含未分群基準 All_Single_Group 與依 Material、Order Thickness、Coater Number 切分之 CQ_Thin_Group、CQ_Thick_Coater01、CQ_Thick_Coater2、CF_Group、Other_Group），計算 R²、MAE、RMSE 並輸出評估結果與圖表至 outputs_02/ 資料夾（支援 --device cuda 與 --shuffle-batches）。
 04_1CGL_Colab_Training.ipynb	Google Colab GPU 執行包裝檔（對齊 03_3CGL_Colab_Training.ipynb 流程）：自動掛載 Google Drive 直接讀取雲端資料、從 GitHub 拉取最新程式碼，並以 --device cuda 呼叫 02.py 執行 All_Single_Group（或全部 6 群）模型訓練與結果預覽。
+data training01.py	依據 04_1CGL_Colab_Trainin_02.ipynb 邏輯整合打包之模型訓練程式：預設讀取 G:\我的雲端硬碟\00 Antigravity\01 training data\1CGLdata 並輸出至 outputs_03，自動略過 L1 info 開頭檔案與 CENTER LINE SPEED < 3000 異常值、剔除 Time/Length/Line Speed，並嚴格對齊 predict.py 的 27 項特徵順序與 MATERIAL_MAPPING / COATER_MAPPING 編碼，訓練產出之 JSON 模型可直接供 predict.py 推論使用。
+Colab_data training01.ipynb	Google Colab GPU 執行包裝檔：自動掛載 Google Drive 直接讀取 1CGLdata、從 GitHub 拉取最新程式碼執行 data training01.py（輸出至 outputs_03），並內建以 predict.py 驗證產出模型之單筆推論測試。
+predict.py	提供給 LabVIEW 系統商呼叫之 SPM BENDER FORCE 推論模組，內建 27 項特徵篩減、順序對齊、MATERIAL_MAPPING / COATER_MAPPING 轉譯與缺值安全防護機制。
